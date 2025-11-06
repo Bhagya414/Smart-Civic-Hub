@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Reports | Civic Hub{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2>📊 Reports Section</h2>
+
+  {% if reports %}
+  <table class="table table-bordered mt-4">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Created By</th>
+        <th>Created At</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for report in reports %}
+      <tr>
+        <td>{{ report.title }}</td>
+        <td>{{ report.description }}</td>
+        <td>{{ report.created_by.username }}</td>
+        <td>{{ report.created_at|date:"Y-m-d H:i" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No reports available yet.</p>
+  {% endif %}
+
+  <a href="{% url 'dashboard' %}" class="btn btn-primary mt-3">⬅ Back to Dashboard</a>
+</div>
+{% endblock %}
+
+
+

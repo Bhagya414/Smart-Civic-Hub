@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <div class="card shadow-lg p-5 rounded-4 border-0">
+        <h1 class="mb-3 text-primary">Welcome to Civic Hub 🚀</h1>
+        <p class="lead mb-4">
+            A smart platform for reporting and tracking civic issues efficiently.
+        </p>
+
+        {% if user.is_authenticated %}
+            <h5 class="mb-4">Hello, {{ user.username }} 👋</h5>
+            <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg me-2">Go to Dashboard</a>
+            <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-lg">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn btn-success btn-lg me-2">Login</a>
+            <a href="{% url 'register' %}" class="btn btn-outline-primary btn-lg">Register</a>
+        {% endif %}
+    </div>
+
+    <div class="mt-5">
+        <img src="{% static 'images/civic_home.png' %}" alt="Civic Hub Illustration"
+             class="img-fluid rounded shadow-sm" style="max-width: 600px;">
+    </div>
+</div>
+{% endblock %}
+
+

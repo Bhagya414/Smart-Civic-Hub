@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Issue Details | Civic Hub{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background-color: #f7f8fa; /* soft gray background */
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .issue-card {
+    background: white;
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .issue-card h2 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+  }
+
+  .issue-card p {
+    color: #555;
+    line-height: 1.6;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: white;
+  }
+
+  .status-pending {
+    background-color: #f1c40f;
+  }
+
+  .status-inprogress {
+    background-color: #3498db;
+  }
+
+  .status-resolved {
+    background-color: #27ae60;
+  }
+
+  .btn-back {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 20px;
+    background-color: #2c3e50;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+
+  .btn-back:hover {
+    background-color: #34495e;
+  }
+</style>
+
+<div class="issue-card">
+  <h2>{{ issue.title }}</h2>
+  <p><strong>Category:</strong> {{ issue.category }}</p>
+  <p><strong>Description:</strong> {{ issue.description }}</p>
+  <p><strong>Created By:</strong> {{ issue.created_by.username }}</p>
+  <p><strong>Created At:</strong> {{ issue.created_at|date:"Y-m-d H:i" }}</p>
+
+  <p><strong>Status:</strong>
+    <span class="status-badge 
+      {% if issue.status == 'Pending' %}status-pending{% elif issue.status == 'In Progress' %}status-inprogress{% else %}status-resolved{% endif %}">
+      {{ issue.status }}
+    </span>
+  </p>
+
+  <a href="{% url 'issue_list' %}" class="btn-back">⬅ Back to Issues</a>
+</div>
+{% endblock %}
+
+

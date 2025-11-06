@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Profile | Civic Hub{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(135deg, #eef4fa, #f7fbff);
+    font-family: "Poppins", sans-serif;
+  }
+
+  .profile-container {
+    max-width: 500px;
+    margin: 50px auto;
+    background: white;
+    border-radius: 18px;
+    padding: 40px 30px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .profile-container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Upload Placeholder */
+  #uploadPlaceholder {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 3px dashed #3498db;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background-color: #f0f6ff;
+    color: #3498db;
+    font-weight: 500;
+    font-size: 13px;
+    transition: 0.3s ease;
+    margin: 0 auto;
+  }
+
+  #uploadPlaceholder:hover {
+    background-color: #e7f1fb;
+    color: #2176bd;
+  }
+
+  .profile-photo-wrapper {
+    position: relative;
+    display: inline-block;
+  }
+
+  .profile-photo-wrapper img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #3498db;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+
+  .profile-photo-wrapper img:hover {
+    filter: brightness(0.9);
+  }
+
+  h3 {
+    margin-top: 15px;
+    font-weight: 600;
+    color: #2c3e50;
+  }
+
+  p {
+    color: #6c757d;
+  }
+
+  label {
+    display: block;
+    text-align: left;
+    font-weight: 500;
+    color: #34495e;
+    margin-top: 12px;
+  }
+
+  input.form-control {
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid #dce3eb;
+    transition: border 0.3s ease;
+  }
+
+  input.form-control:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 4px rgba(52, 152, 219, 0.3);
+  }
+
+  .btn-update {
+    background-color: #3498db;
+    border: none;
+    color: white;
+    width: 100%;
+    padding: 12px;
+    font-weight: 600;
+    border-radius: 10px;
+    margin-top: 20px;
+    transition: background 0.3s ease;
+  }
+
+  .btn-update:hover {
+    background-color: #2c80b4;
+  }
+</style>
+
+<div class="profile-container">
+  <form id="profileForm" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="profile-photo-wrapper" id="photoWrapper">
+      {% if user.userprofile.profile_picture %}
+        <img
+          id="profileImage"
+          src="{{ user.userprofile.profile_picture.url }}"
+          alt="Profile Photo"
+        />
+      {% else %}
+        <div id="uploadPlaceholder">
+          <i class="bi bi-camera" style="font-size: 28px; margin-bottom: 6px;"></i>
+          <span>Upload Photo</span>
+        </div>
+      {% endif %}
+      <input
+        type="file"
+        id="fileInput"
+        name="profile_picture"
+        accept="image/*"
+        style="display: none;"
+      />
+    </div>
+
+    <h3>{{ user.username }}</h3>
+    <p>{{ user.email }}</p>
+
+    <label>Username:</label>
+    <input
+      type="text"
+      name="username"
+      value="{{ user.username }}"
+      class="form-control"
+    />
+
+    <label>Email:</label>
+    <input
+      type="email"
+      name="email"
+      value="{{ user.email }}"
+      class="form-control"
+    />
+
+    <label>Password:</label>
+    <input
+      type="password"
+      name="password"
+      placeholder="••••••••"
+      class="form-control"
+    />
+
+    <button type="submit" class="btn-update">Update Profile</button>
+  </form>
+</div>
+
+<script>
+  const fileInput = document.getElementById("fileInput");
+  const profileForm = document.getElementById("profileForm");
+  const photoWrapper = document.getElementById("photoWrapper");
+  const uploadPlaceholder = document.getElementById("uploadPlaceholder");
+  const existingImage = document.getElementById("profileImage");
+
+  // Click event → open file chooser
+  if (existingImage) existingImage.addEventListener("click", () => fileInput.click());
+  if (uploadPlaceholder) uploadPlaceholder.addEventListener("click", () => fileInput.click());
+
+  // When user selects a new image
+  fileInput.addEventListener("change", () => {
+    if (fileInput.files.length > 0) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        // Remove placeholder if present
+        if (uploadPlaceholder) uploadPlaceholder.remove();
+
+        // Replace or create preview image
+        let img = document.getElementById("profileImage");
+        if (!img) {
+          img = document.createElement("img");
+          img.id = "profileImage";
+          photoWrapper.prepend(img);
+        }
+        img.src = e.target.result;
+        img.style.width = "130px";
+        img.style.height = "130px";
+        img.style.borderRadius = "50%";
+        img.style.objectFit = "cover";
+        img.style.border = "4px solid #3498db";
+        img.style.cursor = "pointer";
+
+        img.addEventListener("click", () => fileInput.click());
+      };
+      reader.readAsDataURL(fileInput.files[0]);
+
+      // Auto-submit after preview
+      profileForm.requestSubmit();
+    }
+  });
+</script>
+{% endblock %}
+
+
+
+
+
+
+
+
+
